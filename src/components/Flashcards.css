@@ -1,0 +1,106 @@
+.flashcards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+  padding: 1rem;
+}
+
+.flashcard-premium {
+  position: relative;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 2px; /* For the gradient border effect */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+  cursor: default;
+  overflow: hidden;
+}
+
+[data-theme='dark'] .flashcard-premium {
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.flashcard-glow-border {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(26, 75, 140, 0.1));
+  z-index: 0;
+  border-radius: 24px;
+  transition: opacity 0.4s ease;
+}
+
+.flashcard-premium:hover .flashcard-glow-border {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  opacity: 1;
+}
+
+.flashcard-content {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 22px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme='dark'] .flashcard-content {
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.flashcard-premium:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+}
+
+.flashcard-img-wrapper {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.5);
+  border-radius: 22px 22px 0 0;
+}
+
+[data-theme='dark'] .flashcard-img-wrapper {
+  background: rgba(0,0,0,0.2);
+}
+
+.flashcard-img-wrapper img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,0.15));
+  transition: transform 0.4s ease;
+}
+
+.flashcard-premium:hover .flashcard-img-wrapper img {
+  transform: scale(1.08);
+}
+
+.flashcard-text {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.flashcard-text h3 {
+  font-size: 1.4rem;
+  color: var(--secondary-color);
+  margin-bottom: 0.8rem;
+  font-family: var(--font-heading);
+}
+
+[data-theme='dark'] .flashcard-text h3 {
+  color: var(--primary-color);
+}
+
+.flashcard-text p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
